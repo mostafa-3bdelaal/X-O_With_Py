@@ -29,7 +29,7 @@ class Menu:
     def display_at_start(self):
         print('\n\n\n\t\t\t\t\t\tWelcome to the X-O!\n')
         time.sleep(4)
-        os.system("cls")  # Clear the screen
+        os.system("cls" if os.name == "nt" else "clear")  # Clear the screen
         print('1. Start Game.\n2. Quit Game.') 
         choose = input("Enter your choice: ")
         return choose
@@ -74,11 +74,11 @@ class Game:
     
     def enter_player_details(self):
         for num, player in enumerate(self.players, start=1):
-            os.system("cls")  # Clear the screen when entering player details
+            os.system("cls" if os.name == "nt" else "clear")  # Clear the screen when entering player details
             print(f"\n\nPlayer {num}, enter your details: ")
             player.enter_player_name()
             player.choose_player_symbol()
-            os.system("cls")  # Clear the screen after entering details
+            os.system("cls" if os.name == "nt" else "clear")  # Clear the screen after entering details
     
     def start_game(self):
         choice = self.menu.display_at_start()
@@ -112,7 +112,7 @@ class Game:
             
     def play_turn(self):
         player = self.players[self.current_player]
-        os.system("cls")  # Clear the screen at the start of each player's turn
+        os.system("cls" if os.name == "nt" else "clear")  # Clear the screen at the start of each player's turn
         self.board.display_board()
         while True:
             try:
